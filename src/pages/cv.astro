@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { profile, career, skills, education, earlierRoles } from '../data/resume';
+import { profile, career, sideProjects, skills, education, earlierRoles } from '../data/resume';
 import { absoluteUrl, graph, personRef, personSchema } from '../lib/seo';
 
 const jsonLd = graph(
@@ -38,6 +38,32 @@ const jsonLd = graph(
   <section class="section cv-section">
     <h2 class="section-header">Experience</h2>
     {career.map((job) => (
+      <div class="job">
+        <div class="job-row">
+          <div>
+            <span class="job-role">{job.role}, </span>
+            {job.url ? (
+              <a href={job.url} target="_blank" rel="noopener noreferrer">{job.company} ↗</a>
+            ) : (
+              <span>{job.company}</span>
+            )}
+          </div>
+          <span class="dates muted">{job.period}</span>
+        </div>
+        {job.tagline && <p class="tagline muted">{job.tagline}</p>}
+        <ul>
+          {job.highlights.map((highlight) => (
+            <li>{highlight}</li>
+          ))}
+        </ul>
+        {job.tech && <p class="tech muted">{job.tech.join(' · ')}</p>}
+      </div>
+    ))}
+  </section>
+
+  <section class="section cv-section">
+    <h2 class="section-header">Side Projects</h2>
+    {sideProjects.map((job) => (
       <div class="job">
         <div class="job-row">
           <div>

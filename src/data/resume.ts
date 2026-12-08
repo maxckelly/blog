@@ -13,6 +13,8 @@ export interface Job {
   tech?: string[];
 }
 
+export type SideProject = Omit<Job, "start" | "end" | "type">;
+
 export interface SkillGroup {
   label: string;
   items: string[];
@@ -126,6 +128,24 @@ export const career: Job[] = [
       "Built features for the Circular Wardrobe widget",
     ],
     tech: ["React", "Ruby on Rails"],
+  },
+];
+
+export const sideProjects: SideProject[] = [
+  {
+    role: "Founder & Software Engineer",
+    company: "Moose",
+    url: "https://trainmoose.com",
+    period: "2026 – Present",
+    tagline:
+      "Side project: a network letting members of independent fitness studios book at partner studios.",
+    highlights: [
+      "Designed, built and launched Moose solo: a native SwiftUI iOS app, a studio web portal and a Fastify / TypeScript API on Fly.io",
+      "Grew it to 100+ users and first revenue, with in-app subscriptions and automatic studio payouts through Stripe",
+      "Integrated five studio booking systems (Mindbody, GymMaster, Momence, Glofox, Hapana) behind a single adapter interface",
+      "Built an immutable credit ledger in Postgres, with every booking committed through one idempotent transaction",
+    ],
+    tech: ["Swift", "SwiftUI", "TypeScript", "Fastify", "Supabase", "Stripe", "Trigger.dev", "PostHog"],
   },
 ];
 
